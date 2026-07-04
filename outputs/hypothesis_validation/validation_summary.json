@@ -1,0 +1,32 @@
+{
+  "users": 112979,
+  "signals_tested": 9,
+  "signals_validated_behavioral": [
+    "shared_device_ge3",
+    "referral_fanout_ge20",
+    "volume_p99",
+    "burst_15m_ge10",
+    "referral_fast_spacing",
+    "quarter_cadence"
+  ],
+  "signals_directional": [
+    "fail_before_success_ge3",
+    "fast_cashout_1h"
+  ],
+  "signals_weak_or_small": [
+    "map_stress"
+  ],
+  "users_ge2_flags": 2893,
+  "discount_success_ge2_flags": 1455755000.0,
+  "discount_share_ge2_flags_pct": 17.328941643657714,
+  "cluster_summary": {
+    "receivers_ge10_flagged_senders": 34,
+    "top_receiver_flagged_senders": 82,
+    "devices_ge3_users": 265,
+    "devices_with_majority_flagged": 260,
+    "referral_components": 11216,
+    "components_ge10_flagged": 26,
+    "largest_component_users": 1651
+  },
+  "strong_rule_candidates": 20
+}

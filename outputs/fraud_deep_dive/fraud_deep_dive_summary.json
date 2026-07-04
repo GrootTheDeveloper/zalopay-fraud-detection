@@ -1,0 +1,101 @@
+{
+  "population": {
+    "target_tx": 309254,
+    "target_success_tx": 271660,
+    "target_users": 112979,
+    "discount_all_tx": 9345080000.0,
+    "discount_disbursed_success": 8400715000.0
+  },
+  "h1_timing": {
+    "offhour_0_5_share_pct": 4.191053308930523,
+    "quarter_minute_share_pct": 19.440330602029398,
+    "quarter_minute_expected_pct": 6.666666666666667,
+    "top_minute": 15,
+    "top_minute_vs_uniform": 2.9410775608399566,
+    "quarter_share_success_pct": 21.231318559964663,
+    "quarter_share_fail_pct": 6.49837740064904,
+    "cashbackTime_notna_share_pct": 34.37421777221527,
+    "cashback_equals_reqDate_pct": 99.98822030177446,
+    "cashback_delta_median_sec": 0.0,
+    "quarter_share_cashback_minute_pct": 49.19630331652049
+  },
+  "h2_cadence": {
+    "interval_rows": 196275,
+    "users_with_quarter_cadence_3plus": 548,
+    "intervals_under_60s_share_pct": 17.77047509871354
+  },
+  "h3_velocity": {
+    "p50_max15": 1.0,
+    "p99_max15": 8.0,
+    "users_ge10_in_15m": 453,
+    "users_ge20_in_15m": 17,
+    "max_single_user_15m": 49
+  },
+  "h4_device": {
+    "tx_missing_device_share_pct": 32.23596137802583,
+    "users_all_device_missing": 41439,
+    "tx_devices_shared_ge3_users": 121,
+    "max_users_one_tx_device": 13,
+    "target_users_with_transfer_device": 50994,
+    "users_no_tx_device_recovered_via_transfer": 20722,
+    "transfer_devices_shared_ge3_target_users": 157,
+    "max_target_users_one_transfer_device": 15,
+    "users_on_shared_device_ge3_any_source": 897
+  },
+  "h5_retry": {
+    "fail_tx_share_pct": 12.156350443324905,
+    "users_with_fail_before_success": 5977,
+    "users_with_3plus_fail_before_success": 819,
+    "max_fail_before_success": 24
+  },
+  "h6_promotion": {
+    "zero_charge_share_pct": 30.35045625925615,
+    "top_promotion_discount_share_pct": 55.57919772305095
+  },
+  "h7_account_age": {
+    "users_new_7d": 34423,
+    "users_new_7d_share_pct": 30.468494144929586,
+    "discount_success_new_7d": 3229145000.0,
+    "discount_success_new_7d_share_pct": 38.43893049579709,
+    "users_negative_age": 0
+  },
+  "h8_referral": {
+    "referrers_in_target": 48771,
+    "referrers_ge20_sent": 2039,
+    "max_referral_sent": 174,
+    "referrers_with_5plus_and_median_le60s": 1084,
+    "median_spacing_all_referrers_sec": 1796.5
+  },
+  "h9_map_card": {
+    "map_fail_rate_pct": 33.80284277761787,
+    "users_map_failed_ge10": 509,
+    "users_unique_bank_ge4": 780,
+    "bims_shared_ge2_users": 870,
+    "max_users_one_bim": 6
+  },
+  "h10_cashout": {
+    "senders_with_transfer_out_24h": 27337,
+    "senders_share_pct": 24.196532098885633,
+    "transfer_out_24h_amount": 4981919809.0,
+    "senders_first_transfer_within_1h": 19609,
+    "top_receiver_unique_senders": 695,
+    "receivers_ge50_senders_24h": 57
+  },
+  "signals": {
+    "flag_cols": [
+      "flag_volume_p99",
+      "flag_burst_15m_ge10",
+      "flag_quarter_cadence",
+      "flag_shared_device_ge3",
+      "flag_fail_before_success_ge3",
+      "flag_referral_fanout_ge20",
+      "flag_referral_fast_spacing",
+      "flag_map_stress",
+      "flag_fast_cashout_1h"
+    ],
+    "users_signal_ge1": 24035,
+    "users_signal_ge2": 2893,
+    "users_signal_ge3": 934,
+    "discount_success_signal_ge2": 1455755000.0
+  }
+}

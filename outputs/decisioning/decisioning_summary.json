@@ -1,0 +1,98 @@
+{
+  "labels": {
+    "tier_definitions": {
+      "A": ">=2 cờ validated trong: shared_device_ge3, referral_fanout_ge20, volume_p99, burst_15m_ge10, referral_fast_spacing, quarter_cadence",
+      "B": "=1 cờ validated + (gửi ví cái >=10 tierA hoặc referral component >=10 tierA)"
+    },
+    "total_fraud_users": 1934,
+    "fraud_user_share_pct": 1.7118225510935658,
+    "fraud_discount_disbursed": 1381715000.0,
+    "campaign_discount_disbursed": 8400715000.0,
+    "fraud_discount_share_pct": 16.447588092204057,
+    "tier_a_users": 1588,
+    "tier_a_discount": 1255275000.0,
+    "tier_b_users": 346,
+    "tier_b_discount": 126440000.0,
+    "review_users": 2139,
+    "review_discount": 501365000.0
+  },
+  "cluster_evidence": {
+    "mule_receivers_ge10_tierA": 6,
+    "users_sending_to_mule": 1741,
+    "farm_components_ge10_tierA": 11,
+    "users_in_farm_components": 5418
+  },
+  "rules": [
+    {
+      "rule": "R1 velocity: >5 success/15 phút",
+      "users_affected": 2174,
+      "precision_user_pct": 24.65501379944802,
+      "recall_user_pct": 27.714581178903824,
+      "fpr_clean_pct": 1.3782528051714322,
+      "prevented_total": 172905000.0,
+      "prevented_from_labeled": 96185000.0,
+      "recall_money_pct": 6.961276384782679,
+      "collateral_clean_money": 65395000.0
+    },
+    {
+      "rule": "R2 device: tài khoản thứ 3+ trên một thiết bị",
+      "users_affected": 387,
+      "precision_user_pct": 20.930232558139537,
+      "recall_user_pct": 4.188210961737332,
+      "fpr_clean_pct": 0.01836446109488917,
+      "prevented_total": 67720000.0,
+      "prevented_from_labeled": 41735000.0,
+      "recall_money_pct": 3.02052159815881,
+      "collateral_clean_money": 2285000.0
+    },
+    {
+      "rule": "R3 referral: ngừng thưởng sau referral thứ 20",
+      "users_affected": 1694,
+      "precision_user_pct": 77.44982290436836,
+      "recall_user_pct": 67.83867631851086,
+      "fpr_clean_pct": 0.0,
+      "prevented_total": 621115000.0,
+      "prevented_from_labeled": 569960000.0,
+      "recall_money_pct": 41.25018545792729,
+      "collateral_clean_money": 0.0
+    },
+    {
+      "rule": "R4 trần ưu đãi 100K/user/campaign",
+      "users_affected": 21085,
+      "precision_user_pct": 8.949490158880721,
+      "recall_user_pct": 97.56980351602895,
+      "fpr_clean_pct": 16.21030980845867,
+      "prevented_total": 3235975000.0,
+      "prevented_from_labeled": 1207950000.0,
+      "recall_money_pct": 87.42396224981273,
+      "collateral_clean_money": 1691210000.0
+    },
+    {
+      "rule": "R4 trần ưu đãi 200K/user/campaign",
+      "users_affected": 7906,
+      "precision_user_pct": 22.818112825702,
+      "recall_user_pct": 93.27817993795243,
+      "fpr_clean_pct": 4.6103979578719265,
+      "prevented_total": 1661045000.0,
+      "prevented_from_labeled": 1030545000.0,
+      "recall_money_pct": 74.58448377559772,
+      "collateral_clean_money": 431795000.0
+    },
+    {
+      "rule": "R4 trần ưu đãi 500K/user/campaign",
+      "users_affected": 1689,
+      "precision_user_pct": 89.46121965660154,
+      "recall_user_pct": 78.12823164426061,
+      "fpr_clean_pct": 0.028464914697078215,
+      "prevented_total": 552465000.0,
+      "prevented_from_labeled": 535210000.0,
+      "recall_money_pct": 38.735195029365684,
+      "collateral_clean_money": 2480000.0
+    }
+  ],
+  "caveats": [
+    "proxy label - không có nhãn fraud thật; precision/recall là độ nhất quán với proxy",
+    "R1/R2/R3 trùng chiều hành vi với cờ định nghĩa nhãn (precision bị thổi phồng); R4 độc lập",
+    "mô phỏng tĩnh: user bị chặn được giả định không đổi hành vi"
+  ]
+}

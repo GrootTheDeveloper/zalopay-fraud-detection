@@ -1,0 +1,815 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{fontspec}
+\setsansfont{Arial}
+\setmainfont{Arial}
+\usepackage{graphicx}
+\graphicspath{{assets/}{F:/github-project/zalopay-fraud-detection/submission/assets/}}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{tabularx}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{Navy}{HTML}{071C35}
+\definecolor{Blue}{HTML}{075FE4}
+\definecolor{Orange}{HTML}{FF641E}
+\definecolor{Green}{HTML}{15915A}
+\definecolor{Red}{HTML}{C9342E}
+\definecolor{Ink}{HTML}{121826}
+\definecolor{Muted}{HTML}{5A6475}
+\definecolor{Pale}{HTML}{F2F5F8}
+\definecolor{Line}{HTML}{DCE2E9}
+\definecolor{Mint}{HTML}{E7F6EE}
+\definecolor{Cream}{HTML}{FFF4EC}
+
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\scriptsize\color{Muted}\insertframenumber/\inserttotalframenumber\hspace{0.35cm}\vspace{0.16cm}}
+\setbeamertemplate{frametitle}{\vspace{0.25cm}{\fontsize{20}{23}\selectfont\bfseries\insertframetitle}\par\vspace{0.08cm}{\color{Line}\rule{\linewidth}{0.7pt}}}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{frametitle}{fg=Ink,bg=white}
+\setbeamertemplate{itemize item}{\color{Blue}$\blacktriangleright$}
+\setlength{\leftmargini}{0.55cm}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+
+\newcommand{\kicker}[1]{{\color{Blue}\bfseries\small #1}\par}
+\newcommand{\bigmetric}[3]{%
+  {\color{#1}\fontsize{36}{40}\selectfont\bfseries #2}\par
+  \vspace{0.06cm}{\large\bfseries #3}\par}
+\newcommand{\smallmetric}[3]{%
+  {\color{#1}\fontsize{26}{30}\selectfont\bfseries #2}\par
+  {\normalsize #3}\par}
+\newcommand{\callout}[2]{%
+  \begin{tikzpicture}
+    \node[fill=#1!9,draw=#1!45,rounded corners=4pt,inner sep=9pt,text width=.92\linewidth,align=center] {\large\bfseries #2};
+  \end{tikzpicture}}
+\newcommand{\sectionframe}[3]{%
+{
+\setbeamercolor{background canvas}{bg=#1}
+\begin{frame}[plain]
+  \color{white}
+  \vspace{1.12cm}
+  {\color{white!72}\bfseries #2}\par
+  \vspace{0.35cm}
+  {\fontsize{33}{37}\selectfont\bfseries #3}\par
+\end{frame}
+}}
+
+\title{Một lỗ hổng referral gây thất thoát 1.382 tỷ VND}
+\subtitle{Định vị dòng tiền -- Kiểm chứng bằng dữ liệu -- Kiểm soát đúng cơ chế}
+\author{myInsight V3}
+\date{}
+
+\begin{document}
+
+{
+\setbeamercolor{background canvas}{bg=Navy}
+\begin{frame}[plain]
+  \color{white}
+  \vspace{0.55cm}
+  {\color{Orange}\bfseries ZALOPAY DATA COMPETITION - ROUND 3}\par
+  \vspace{0.65cm}
+  {\fontsize{31}{35}\selectfont\bfseries Một lỗ hổng referral\\gây thất thoát 1.382 tỷ VND}\par
+  \vspace{0.32cm}
+  {\Large\color{white!74}Định vị dòng tiền -- Kiểm chứng bằng dữ liệu -- Kiểm soát đúng cơ chế}\par
+  \vfill
+  {\large Xử lý đúng cơ chế đang bị khai thác, không thu hẹp toàn bộ campaign.}
+\end{frame}
+}
+
+\begin{frame}{Tóm tắt điều hành}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.33\linewidth}
+      \bigmetric{Orange}{1.382 tỷ}{VND ưu đãi đã giải ngân cho nhóm rủi ro cao}
+    \end{column}
+    \begin{column}{0.30\linewidth}
+      \bigmetric{Blue}{1,934}{tài khoản, chiếm 1.71\% tổng số user campaign}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \bigmetric{Green}{89.5\%}{giá trị rủi ro tập trung tại Ref\_CB\_50K}
+    \end{column}
+  \end{columns}
+  \vspace{0.42cm}
+  \callout{Orange}{Ưu tiên kiểm soát cơ chế cashback referral 50K -- nơi tập trung gần như toàn bộ giá trị rủi ro -- thay vì thu hẹp toàn bộ campaign.}
+  \vspace{0.14cm}
+
+  {\scriptsize\color{Muted}Quy ước số trong toàn tài liệu: dấu chấm là phần thập phân, dấu phẩy là hàng nghìn -- 1.382 tỷ đọc là 1 tỷ 382 triệu VND.}
+\end{frame}
+
+\begin{frame}{Quy mô rủi ro trên tổng ngân sách đã giải ngân}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.48\linewidth}
+      \bigmetric{Orange}{8.401 tỷ}{VND tổng ưu đãi đã giải ngân toàn campaign}
+      \vspace{0.38cm}
+      \bigmetric{Red}{1.382 tỷ}{VND thuộc nhóm tài khoản rủi ro cao}
+    \end{column}
+    \begin{column}{0.46\linewidth}
+      {\Large\bfseries Phạm vi số liệu}\par
+      \vspace{0.16cm}
+      \begin{itemize}
+        \item Giá trị ưu đãi đã trả cho nhóm tài khoản có bằng chứng hành vi bất thường.
+        \item Con số phản ánh mức độ rủi ro tài chính; kết luận gian lận cuối cùng thuộc kết quả điều tra.
+        \item 501 triệu VND thuộc nhóm cần thẩm định thêm, quản lý trong luồng kiểm tra riêng.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.22cm}
+  {\scriptsize\color{Muted}* 8.401 tỷ = tổng \texttt{discountAmount} của các giao dịch thành công (\texttt{transStatus = 1}). Tổng toàn bộ giao dịch (kể cả thất bại) là 9.345 tỷ VND theo dữ liệu gốc.}
+\end{frame}
+
+\begin{frame}{Rủi ro tập trung tại một cơ chế: Ref\_CB\_50K}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.60\linewidth}
+      \begin{tikzpicture}[x=1cm,y=1cm]
+        \node[anchor=west,font=\large\bfseries] at (0,3.45) {Tỷ trọng giá trị rủi ro theo promotion};
+        \fill[Orange] (0,2.55) rectangle (7.0,3.12);
+        \node[anchor=west,color=white,font=\bfseries] at (.18,2.83) {Ref\_CB\_50K};
+        \node[anchor=west,font=\bfseries] at (7.18,2.83) {89.5\%};
+        \fill[Blue!28] (0,1.72) rectangle (.36,2.24);
+        \node[anchor=west] at (.55,1.98) {Voucher điện};
+        \node[anchor=west,font=\bfseries] at (7.18,1.98) {3-5\%};
+        \fill[Blue!28] (0,.93) rectangle (.31,1.45);
+        \node[anchor=west] at (.55,1.19) {Voucher nước};
+        \node[anchor=west,font=\bfseries] at (7.18,1.19) {3-5\%};
+        \fill[Blue!28] (0,.14) rectangle (.29,.66);
+        \node[anchor=west] at (.55,.40) {Voucher internet};
+        \node[anchor=west,font=\bfseries] at (7.18,.40) {3-5\%};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.36\linewidth}
+      \smallmetric{Orange}{4.669 tỷ}{VND đã giải ngân qua Ref\_CB\_50K}
+      \vspace{0.32cm}
+      \smallmetric{Red}{1.236 tỷ}{VND thuộc nhóm rủi ro cao}
+      \vspace{0.32cm}
+      \smallmetric{Red}{26.5\%}{giá trị giải ngân của riêng cơ chế này}
+    \end{column}
+  \end{columns}
+  \vspace{0.18cm}
+  {\large\bfseries Cơ chế thưởng referral là điểm ưu tiên kiểm soát số một.}
+\end{frame}
+
+\sectionframe{Blue}{PHẦN 1 · PHÁT HIỆN}{Một quy trình khai thác lặp lại có hệ thống}
+
+\begin{frame}{Cơ chế khai thác: vòng lặp bốn bước}
+  \centering
+  \begin{tikzpicture}[node distance=0.54cm,>=Latex,
+    stepbox/.style={draw=Blue,fill=Blue!8,rounded corners=4pt,minimum width=2.45cm,minimum height=1.1cm,align=center,font=\bfseries},
+    cash/.style={draw=Orange,fill=Orange!9,rounded corners=4pt,minimum width=2.45cm,minimum height=1.1cm,align=center,font=\bfseries}]
+    \node[stepbox] (a) {Tạo tài\\khoản mới};
+    \node[stepbox,right=of a] (b) {Được\\referral};
+    \node[cash,right=of b] (c) {Nhận\\50K};
+    \node[cash,right=of c] (d) {Chuyển\\tiền đi};
+    \draw[->,line width=1.25pt,color=Muted] (a)--(b);
+    \draw[->,line width=1.25pt,color=Muted] (b)--(c);
+    \draw[->,line width=1.25pt,color=Muted] (c)--(d);
+  \end{tikzpicture}
+  \vspace{0.70cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\linewidth}
+      {\Large\bfseries Người dùng thông thường}\par
+      \vspace{0.12cm}
+      Vài referral, vài giao dịch, một thiết bị -- hành vi phân tán, không theo khuôn mẫu.
+    \end{column}
+    \begin{column}{0.48\linewidth}
+      {\Large\bfseries Mạng lưới khai thác (farm)}\par
+      \vspace{0.12cm}
+      Cùng một quy trình lặp lại với tốc độ cao, nhiều tài khoản, theo đợt, dòng tiền hội tụ về số ít điểm nhận.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Hồ sơ điển hình 1: bốn dấu hiệu hội tụ trên một tài khoản}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.44\linewidth}
+      {\color{Blue}\fontsize{30}{34}\selectfont\bfseries U-0244...24f9}\par
+      \vspace{0.15cm}
+      {\Large 4/6 dấu hiệu cùng xuất hiện}
+    \end{column}
+    \begin{column}{0.52\linewidth}
+      \begin{tikzpicture}
+        \node[fill=Blue!8,draw=Blue!35,rounded corners=4pt,inner sep=10pt,text width=6.05cm,align=left] {
+          \textbf{27} giao dịch thành công, nhận \textbf{1.165 triệu VND}\\[3pt]
+          \textbf{40} referral, trung vị cách nhau \textbf{4 giây}\\[3pt]
+          \textbf{12} giao dịch trong 15 phút\\[3pt]
+          Thuộc một cụm referral quy mô lớn
+        };
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \vspace{0.55cm}
+  \callout{Blue}{Giá trị chứng cứ nằm ở sự hội tụ: nhiều dấu hiệu độc lập cùng chỉ về một mô hình khai thác.}
+\end{frame}
+
+\begin{frame}{Hồ sơ điển hình 2: cùng mô hình, hạ tầng khác}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.44\linewidth}
+      {\color{Orange}\fontsize{30}{34}\selectfont\bfseries U-c9ee...9412}\par
+      \vspace{0.15cm}
+      {\Large 4/6 dấu hiệu cùng xuất hiện}
+    \end{column}
+    \begin{column}{0.52\linewidth}
+      \begin{tikzpicture}
+        \node[fill=Orange!8,draw=Orange!35,rounded corners=4pt,inner sep=10pt,text width=6.05cm,align=left] {
+          Tài khoản mới \textbf{8.5 giờ} khi bắt đầu\\[3pt]
+          \textbf{20} giao dịch, nhận \textbf{960K VND}\\[3pt]
+          \textbf{45} referral, thiết bị có \textbf{12 tài khoản}\\[3pt]
+          \textbf{4} đợt giao dịch theo loạt, thuộc cụm referral lớn
+        };
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \vspace{0.55cm}
+  \callout{Orange}{Hai hồ sơ khác nhau về chi tiết nhưng đồng nhất về cấu trúc: referral quy mô lớn, nhịp độ dồn dập, liên kết theo cụm.}
+\end{frame}
+
+\begin{frame}{Mô hình khai thác lặp lại trên quy mô toàn hệ thống}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\linewidth}
+      \smallmetric{Orange}{2,039}{user có ít nhất 20 referral}
+      \vspace{0.30cm}
+      {\small Chiếm 1.80\% tổng số user nhưng nắm 17.25\% ngân sách ưu đãi.}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \smallmetric{Blue}{1,084}{user có referral dồn dập}
+      \vspace{0.30cm}
+      {\small Tối thiểu 5 referral với nhịp độ bất thường.}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \smallmetric{Green}{897}{user dùng thiết bị chung}
+      \vspace{0.30cm}
+      {\small Hoạt động trên thiết bị có từ 3 tài khoản trở lên.}
+    \end{column}
+  \end{columns}
+  \vspace{0.58cm}
+  {\large\bfseries Đây không phải hiện tượng đơn lẻ: hàng nghìn tài khoản cùng vận hành theo một mô hình.}
+\end{frame}
+
+\begin{frame}{Khoảng mù dữ liệu và nguyên tắc xác nhận chéo}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.42\linewidth}
+      \bigmetric{Red}{46\%}{giao dịch thiếu định danh thiết bị}
+      \vspace{0.38cm}
+      \smallmetric{Blue}{20,722}{tài khoản được bổ sung thiết bị từ dữ liệu chuyển tiền}
+    \end{column}
+    \begin{column}{0.52\linewidth}
+      {\Large\bfseries Nguyên tắc kết luận}\par
+      \vspace{0.18cm}
+      \begin{itemize}
+        \item Thiết bị chung, dòng tiền hay quy mô referral -- mỗi dấu hiệu riêng lẻ chỉ là manh mối.
+        \item Tài khoản chỉ bị kết luận khi nhiều dấu hiệu độc lập cùng hội tụ.
+        \item Nguyên tắc này bù đắp trực tiếp cho khoảng trống dữ liệu thiết bị.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\sectionframe{Navy}{PHẦN 2 · KIỂM CHỨNG}{Sáu dấu hiệu đạt chuẩn và cơ sở của từng ngưỡng}
+
+\begin{frame}{Chín dấu hiệu được kiểm định, sáu dấu hiệu đạt chuẩn kết luận}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\linewidth}
+      {\color{Green}\Large\bfseries Căn cứ kết luận}\par
+      \vspace{0.10cm}
+      \begin{itemize}
+        \item Khối lượng top 1\%
+        \item Dồn giao dịch 15 phút
+        \item Dùng chung thiết bị
+        \item Referral quy mô lớn
+        \item Referral dồn dập
+        \item Nhịp gom thưởng theo đợt
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      {\color{Orange}\Large\bfseries Tín hiệu bổ trợ}\par
+      \vspace{0.10cm}
+      \begin{itemize}
+        \item Nhiều lần thất bại trước giao dịch thành công
+        \item Chuyển tiền ra trong 1 giờ
+      \end{itemize}
+      \vspace{0.35cm}
+      {\small Có tương quan nhưng thiếu tính độc lập để làm căn cứ kết luận.}
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      {\color{Red}\Large\bfseries Loại bỏ}\par
+      \vspace{0.10cm}
+      \begin{itemize}
+        \item Liên kết thẻ nhiều lần
+      \end{itemize}
+      \vspace{0.35cm}
+      {\small Tín hiệu yếu, tỷ lệ nhiễu cao khi đứng độc lập.}
+    \end{column}
+  \end{columns}
+  \vspace{0.26cm}
+  {\large\bfseries Chỉ sáu dấu hiệu có độ tin cậy cao nhất được dùng làm căn cứ nhận diện.}
+\end{frame}
+
+\begin{frame}{Ba tiêu chí kiểm định trước khi một dấu hiệu được sử dụng}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\linewidth}
+      \begin{tikzpicture}
+        \node[fill=Blue!8,draw=Blue,rounded corners=4pt,inner sep=9pt,text width=3.25cm,minimum height=2.4cm,align=center] {\Large\bfseries Đủ quy mô\\[4pt]\normalsize Tối thiểu 100 user -- loại trừ kết luận từ vài ngoại lệ.};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \begin{tikzpicture}
+        \node[fill=Orange!9,draw=Orange,rounded corners=4pt,inner sep=9pt,text width=3.25cm,minimum height=2.4cm,align=center] {\Large\bfseries Độc lập chéo\\[4pt]\normalsize Bất thường đồng thời trên ít nhất hai chiều khác.};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \begin{tikzpicture}
+        \node[fill=Green!9,draw=Green,rounded corners=4pt,inner sep=9pt,text width=3.25cm,minimum height=2.4cm,align=center] {\Large\bfseries Trọng yếu tài chính\\[4pt]\normalsize Nhóm nhỏ nhưng nắm tỷ trọng ưu đãi vượt trội.};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \vspace{0.56cm}
+  \callout{Green}{Một ngưỡng chỉ được giữ lại khi tạo ra nhóm nhỏ, tín hiệu đậm đặc và mức tập trung tiền vượt trội so với mặt bằng.}
+\end{frame}
+
+\begin{frame}{Ngưỡng 20 referral: điểm cân bằng giữa độ phủ và độ chính xác}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.58\linewidth}
+      \begin{tabular}{>{\bfseries}lrrr}
+        Ngưỡng & User & \% ngân sách & Mức tập trung \\
+        \hline
+        $\geq$10 referral & 4,739 & 25.18\% & 7.69x \\
+        $\geq$15 referral & 2,991 & 21.23\% & 9.91x \\
+        $\geq$20 referral & 2,039 & 17.25\% & 11.34x \\
+        $\geq$25 referral & 1,508 & 14.26\% & 12.29x \\
+        $\geq$30 referral & 1,264 & 12.76\% & 12.92x \\
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.38\linewidth}
+      {\Large\bfseries Điểm then chốt}\par
+      \vspace{0.15cm}
+      Nhóm $\geq$20 referral chỉ chiếm 1.80\% user nhưng nắm 17.25\% ngân sách -- gấp 11.34 lần mặt bằng, đủ trọng yếu để ưu tiên kiểm soát.
+    \end{column}
+  \end{columns}
+  \vspace{0.26cm}
+  {\large\bfseries Ngưỡng cao hơn chính xác hơn nhưng bỏ sót giá trị; ngưỡng thấp hơn ảnh hưởng người dùng thật.}\par
+  \vspace{0.10cm}
+  {\scriptsize\color{Muted}Mức tập trung: tiền ưu đãi bình quân mỗi user của nhóm so với mặt bằng toàn campaign (11.34x = gấp 11.34 lần).}
+\end{frame}
+
+\begin{frame}{Ngưỡng khối lượng: nhóm 1\% nhận nhiều nhất nắm giá trị vượt trội}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.64\linewidth}
+      \small
+      \begin{tabular}{>{\bfseries}lrrr}
+        Nhóm top & Điều kiện & User & \% ngân sách \\
+        \hline
+        5\% (p95) & $\geq$9 GD hoặc $\geq$245K & 8,651 & 38.02\% \\
+        2.5\% (p97.5) & $\geq$12 GD hoặc $\geq$350K & 4,118 & 25.53\% \\
+        1\% (p99) & $\geq$17 GD hoặc $\geq$700K & 1,511 & 14.11\% \\
+        0.5\% (p99.5) & $\geq$20 GD hoặc $\geq$950K & 806 & 8.38\% \\
+      \end{tabular}
+      \vspace{0.16cm}
+
+      {\scriptsize\color{Muted}GD: giao dịch thành công có nhận ưu đãi.}
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      \smallmetric{Orange}{12.12x}{mức tập trung tiền của nhóm 1\% trên cùng}
+      \vspace{0.30cm}
+      {\normalsize Ngưỡng 1\% cân bằng giữa quy mô điều tra khả thi và độ bao phủ giá trị rủi ro.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Tốc độ: tín hiệu bổ trợ, không phải căn cứ độc lập}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\linewidth}
+      {\color{Blue}\Large\bfseries Dồn giao dịch 15 phút}\par
+      \vspace{0.10cm}
+      \small
+      \begin{tabular}{>{\bfseries}lrr}
+        Ngưỡng & User & Mức tập trung \\
+        \hline
+        $\geq$7 giao dịch & 1,970 & 4.46x \\
+        $\geq$10 giao dịch & 453 & 6.17x \\
+        $\geq$12 giao dịch & 81 & 2.49x \\
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.48\linewidth}
+      {\color{Orange}\Large\bfseries Referral dồn dập}\par
+      \vspace{0.10cm}
+      \small
+      \begin{tabular}{>{\bfseries}lrr}
+        Điều kiện & User & Tập trung \\
+        \hline
+        $\geq$5 referral, $\leq$60 giây & 1,084 & 6.27x \\
+        $\geq$10 referral, $\leq$60 giây & 656 & 8.24x \\
+        $\geq$20 referral, $\leq$60 giây & 354 & 10.35x \\
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \vspace{0.50cm}
+  \callout{Orange}{Mạng lưới khai thác không nhất thiết vận hành tốc độ cao -- kiểm soát thuần tốc độ sẽ tạo nhiễu lớn.}
+\end{frame}
+
+\begin{frame}{Thiết bị chung: chỉ có giá trị chứng cứ khi kết hợp dấu hiệu khác}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.55\linewidth}
+      \small
+      \begin{tabular}{>{\bfseries}lrrr}
+        Ngưỡng & User & \% ngân sách & Tập trung \\
+        \hline
+        $\geq$2 user/device & 2,881 & 4.06\% & 1.62x \\
+        $\geq$3 user/device & 897 & 1.77\% & 2.25x \\
+        $\geq$4 user/device & 443 & 1.03\% & 2.64x \\
+        $\geq$5 user/device & 293 & 0.69\% & 2.69x \\
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.41\linewidth}
+      {\Large\bfseries Rủi ro nhận diện sai}\par
+      \vspace{0.10cm}
+      Hộ gia đình, cửa hàng hoặc thiết bị công cộng là các ngoại lệ hợp lệ.
+      \vspace{0.28cm}
+
+      {\Large\bfseries Biện pháp kiểm soát}\par
+      \vspace{0.10cm}
+      Không dùng làm căn cứ độc lập; chỉ nâng mức tin cậy khi đi cùng referral, khối lượng hoặc tốc độ.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Nhịp gom thưởng theo đợt phản ánh vận hành có tổ chức}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.34\linewidth}
+      \smallmetric{Orange}{548}{user có ít nhất 3 khoảng cách trùng mốc giải ngân}
+      \vspace{0.30cm}
+      \smallmetric{Blue}{11.18x}{mức tập trung tiền ưu đãi}
+    \end{column}
+    \begin{column}{0.60\linewidth}
+      {\Large\bfseries Các mốc lặp lại theo chu kỳ giải ngân}\par
+      \vspace{0.18cm}
+      \begin{tikzpicture}[x=1cm,y=1cm]
+        \node[fill=Blue!12,draw=Blue!20,rounded corners=3pt,minimum width=2.0cm,minimum height=.72cm,font=\bfseries] at (1.0,1.55) {15 phút};
+        \node[fill=Blue!18,draw=Blue!24,rounded corners=3pt,minimum width=2.0cm,minimum height=.72cm,font=\bfseries] at (3.35,1.55) {30 phút};
+        \node[fill=Blue!25,draw=Blue!30,rounded corners=3pt,minimum width=2.0cm,minimum height=.72cm,font=\bfseries] at (5.70,1.55) {45 phút};
+      \end{tikzpicture}
+      \vspace{0.15cm}
+      \begin{tikzpicture}
+        \node[fill=Pale,draw=Line,rounded corners=4pt,inner sep=8pt,text width=.92\linewidth,align=left] {\normalsize\bfseries Phạm vi bằng chứng: \normalfont các mốc trên trùng chu kỳ giải ngân theo đợt của hệ thống. Dấu hiệu này chứng minh hành vi gom thưởng qua nhiều đợt, không suy diễn thao tác chính xác từng phút của người dùng.};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Ba dấu hiệu không đạt chuẩn bị loại khỏi căn cứ kết luận}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\linewidth}
+      {\color{Orange}\Large\bfseries Thất bại trước thành công}\par
+      \vspace{0.10cm}
+      819 user có ít nhất 3 lần thất bại trước giao dịch thành công, nhưng chỉ bất thường trên một chiều độc lập.
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      {\color{Orange}\Large\bfseries Chuyển tiền ra nhanh}\par
+      \vspace{0.10cm}
+      19,609 user chuyển tiền ra trong 1 giờ -- hành vi phổ biến ở cả người dùng bình thường.
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      {\color{Red}\Large\bfseries Liên kết thẻ nhiều lần}\par
+      \vspace{0.10cm}
+      Nhóm này không nắm tỷ trọng tiền đáng kể; đưa vào căn cứ sẽ kéo nhiễu vào kết quả.
+    \end{column}
+  \end{columns}
+  \vspace{0.55cm}
+  \callout{Green}{Kỷ luật loại trừ tín hiệu nhiễu giữ cho danh sách cuối cùng đủ tin cậy để hành động ngay.}
+\end{frame}
+
+\sectionframe{Navy}{PHẦN 3 · ĐỊNH LƯỢNG}{Danh mục rủi ro phân tầng theo độ chắc chắn của bằng chứng}
+
+\begin{frame}{Từ hai dấu hiệu trở lên, mật độ rủi ro tăng vọt}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.58\linewidth}
+      \begin{tabular}{>{\bfseries}lrrr}
+        Số dấu hiệu & User & Tổng tiền & Tiền/user \\
+        \hline
+        0 & 108,906 & 6.518 tỷ & 59.8K \\
+        1 & 2,485 & 627.8 triệu & 252.6K \\
+        2 & 857 & 621.5 triệu & 725.2K \\
+        3 & 591 & 503.0 triệu & 851.2K \\
+        4 & 140 & 130.8 triệu & 934.1K \\
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.38\linewidth}
+      \smallmetric{Orange}{2.9x}{giá trị mỗi user khi chuyển từ 1 lên 2 dấu hiệu}
+      \vspace{0.30cm}
+      {\normalsize Điểm cắt tại 3 dấu hiệu sẽ bỏ sót gần một nửa giá trị rủi ro của nhóm Tier A.}
+    \end{column}
+  \end{columns}
+  \vspace{0.38cm}
+  {\large\bfseries Điểm cắt $\geq$2 dấu hiệu: bước nhảy đầu tiên và rõ rệt nhất về mật độ rủi ro.}
+\end{frame}
+
+\begin{frame}{Ba mức kết luận theo độ chắc chắn của bằng chứng}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\linewidth}
+      \begin{tikzpicture}
+        \node[fill=Blue!10,draw=Blue,rounded corners=4pt,inner sep=9pt,text width=3.18cm,minimum height=2.55cm,align=left] {\color{Blue}\large\bfseries Tier A\\[3pt]\fontsize{24}{27}\selectfont\bfseries 1,588\\[3pt]\normalsize Từ 2 dấu hiệu hành vi độc lập trở lên.};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \begin{tikzpicture}
+        \node[fill=Orange!10,draw=Orange,rounded corners=4pt,inner sep=9pt,text width=3.18cm,minimum height=2.55cm,align=left] {\color{Orange}\large\bfseries Tier B\\[3pt]\fontsize{24}{27}\selectfont\bfseries 346\\[3pt]\normalsize 1 dấu hiệu hành vi kèm bằng chứng liên kết mạng.};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \begin{tikzpicture}
+        \node[fill=Pale,draw=Line,rounded corners=4pt,inner sep=9pt,text width=3.18cm,minimum height=2.55cm,align=left] {\color{Muted}\large\bfseries Review\\[3pt]\fontsize{24}{27}\selectfont\bfseries 2,139\\[3pt]\normalsize 1 dấu hiệu đơn lẻ, chưa đủ căn cứ kết luận.};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \vspace{0.50cm}
+  {\large\bfseries Tier A và Tier B đưa vào danh sách xử lý; nhóm Review chuyển đội vận hành thẩm định.}
+\end{frame}
+
+\begin{frame}{Bằng chứng mạng: dòng tiền hội tụ về số ít điểm nhận}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.30\linewidth}
+      \smallmetric{Orange}{6}{ví nhận tiền từ ít nhất 10 tài khoản Tier A}
+      \vspace{0.35cm}
+      \smallmetric{Blue}{11}{cụm referral chứa ít nhất 10 tài khoản Tier A}
+    \end{column}
+    \begin{column}{0.64\linewidth}
+      {\Large\bfseries Cơ sở nâng mức Tier B}\par
+      \vspace{0.14cm}
+      \begin{itemize}
+        \item Điểm nhận tiền kết nối mật độ cao với Tier A là bằng chứng cấu trúc, độc lập với hành vi từng tài khoản.
+        \item Mỗi tài khoản Tier B có một dấu hiệu hành vi và nằm trong cụm liên kết đáng ngờ.
+        \item Độ chắc chắn thấp hơn Tier A -- định vị là nhóm ưu tiên kiểm tra và giám sát.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.38cm}
+\callout{Orange}{Dòng tiền từ nhiều tài khoản rủi ro hội tụ về một điểm nhận là đặc trưng của vận hành có tổ chức.}
+\end{frame}
+
+\begin{frame}{Kết quả: 1,934 tài khoản -- 1.382 tỷ VND giá trị rủi ro}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\linewidth}
+      \smallmetric{Blue}{Tier A}{1,588 user}
+      \vspace{0.12cm}
+      {\fontsize{23}{26}\selectfont\bfseries 1.256 tỷ VND}
+      \vspace{0.12cm}
+      {\small Bằng chứng hội tụ, độ tin cậy cao}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \smallmetric{Orange}{Tier B}{346 user}
+      \vspace{0.12cm}
+      {\fontsize{23}{26}\selectfont\bfseries 126 triệu VND}
+      \vspace{0.12cm}
+      {\small Nâng mức nhờ bằng chứng mạng}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      \smallmetric{Muted}{Review}{2,139 user}
+      \vspace{0.12cm}
+      {\fontsize{23}{26}\selectfont\bfseries 501 triệu VND}
+      \vspace{0.12cm}
+      {\small Quản lý trong luồng thẩm định riêng}
+    \end{column}
+  \end{columns}
+  \vspace{0.56cm}
+  \callout{Green}{Tổng giá trị rủi ro: 1.382 tỷ VND -- tương đương 16.45\% tổng ngân sách ưu đãi đã giải ngân.}
+\end{frame}
+
+\begin{frame}{Danh sách đầu ra: 1,934 tài khoản rủi ro cao, không trùng lặp}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.44\linewidth}
+      \bigmetric{Orange}{1,934}{tài khoản trong danh sách kết quả}
+      \vspace{0.30cm}
+      \smallmetric{Green}{0}{userID trùng lặp}
+    \end{column}
+    \begin{column}{0.52\linewidth}
+      {\Large\bfseries Chuẩn đầu ra}\par
+      \vspace{0.15cm}
+      \begin{itemize}
+        \item Hai cột: userID và lý do nhận diện.
+        \item Lý do bằng tiếng Việt, phân tách bằng dấu phẩy.
+        \item Chỉ gồm tài khoản đạt chuẩn kết luận; nhóm thẩm định tách sang luồng kiểm tra riêng.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\sectionframe{Orange}{PHẦN 4 · HÀNH ĐỘNG}{Kiểm soát realtime: giữ tiền, bảo toàn trải nghiệm người dùng thật}
+
+\begin{frame}{Ba quy tắc realtime, mỗi quy tắc gắn một bằng chứng định lượng}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\linewidth}
+      {\color{Green}\Large\bfseries R3 · Trần referral}\par
+      \vspace{0.10cm}
+      Bằng chứng: nhóm $\geq$20 referral nắm 17.25\% ngân sách.
+      \vspace{0.25cm}
+
+      {\bfseries Dừng trả thưởng sau referral thứ 20.}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      {\color{Blue}\Large\bfseries R4 · Trần tích lũy}\par
+      \vspace{0.10cm}
+      Bằng chứng: nhóm 1\% nhận nhiều nhất bắt đầu từ 700K, tập trung 12.12x.
+      \vspace{0.25cm}
+
+      {\bfseries Trần 500K mỗi user mỗi campaign.}
+    \end{column}
+    \begin{column}{0.31\linewidth}
+      {\color{Orange}\Large\bfseries R2 · Kiểm soát thiết bị}\par
+      \vspace{0.10cm}
+      Bằng chứng: thiết bị $\geq$3 tài khoản, mức tập trung 2.25x.
+      \vspace{0.25cm}
+
+      {\bfseries Xác minh bổ sung từ tài khoản thứ 3 trên cùng thiết bị.}
+    \end{column}
+  \end{columns}
+  \vspace{0.42cm}
+  {\scriptsize\color{Muted}* Giá trị các quy tắc không cộng dồn do tập người dùng giao thoa.}
+\end{frame}
+
+\begin{frame}{Trần 500K: điểm cân bằng tối ưu trong mô phỏng ngưỡng}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.62\linewidth}
+      \small
+      \begin{tabular}{>{\bfseries}lrrr}
+        Trần & Chính xác & \% giá trị chặn & Ảnh hưởng hợp lệ \\
+        \hline
+        300K & 50.4\% & 62.0\% & 93.5M \\
+        400K & 70.4\% & 50.1\% & 19.8M \\
+        450K & 84.1\% & 44.4\% & 5.8M \\
+        500K & 89.5\% & 38.7\% & 2.5M \\
+        550K & 92.6\% & 33.3\% & 0.9M \\
+        600K & 97.0\% & 28.0\% & 0.2M \\
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.34\linewidth}
+      \smallmetric{Blue}{535 triệu}{VND giá trị rủi ro được giữ lại}
+      \vspace{0.30cm}
+      {\normalsize Tại 500K, độ chính xác đạt 89.5\% trong khi giao dịch hợp lệ bị ảnh hưởng chỉ 2.5 triệu VND.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Trần 20 referral: mốc đầu tiên không ảnh hưởng người dùng hợp lệ}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.62\linewidth}
+      \small
+      \begin{tabular}{>{\bfseries}lrrr}
+        Dừng sau & Chính xác & \% giá trị chặn & Ảnh hưởng hợp lệ \\
+        \hline
+        10 referral & 45.6\% & 69.8\% & 140.9M \\
+        15 referral & 60.0\% & 59.2\% & 35.3M \\
+        20 referral & 77.4\% & 41.3\% & 0 \\
+        25 referral & 86.3\% & 31.3\% & 0 \\
+        30 referral & 91.7\% & 21.2\% & 0 \\
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.34\linewidth}
+      \smallmetric{Green}{570 triệu}{VND giá trị rủi ro được giữ lại}
+      \vspace{0.30cm}
+      {\normalsize Độ chính xác đo trên nhãn thay thế có cùng gốc referral; hiệu lực cuối cùng cần xác nhận qua vận hành.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Danh mục quy tắc phối hợp vượt trội từng quy tắc riêng lẻ}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\linewidth}
+      {\color{Green}\Large\bfseries R3 + R4 · Lõi kiểm soát}\par
+      \vspace{0.10cm}
+      {\fontsize{25}{28}\selectfont\bfseries 631.8M VND}\par
+      giá trị rủi ro giữ lại\par
+      \vspace{0.08cm}
+      {\small Ảnh hưởng giao dịch hợp lệ khoảng 2.48M VND.}
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      {\color{Orange}\Large\bfseries R2 · Lớp bổ trợ}\par
+      \vspace{0.10cm}
+      {\fontsize{25}{28}\selectfont\bfseries +25.3M VND}\par
+      giá trị chặn bổ sung\par
+      \vspace{0.08cm}
+      {\small Đánh đổi: khối lượng review tăng, độ chính xác giảm.}
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      {\color{Blue}\Large\bfseries Nguyên tắc triển khai}\par
+      \vspace{0.10cm}
+      {\fontsize{21}{24}\selectfont\bfseries Xác minh bổ sung}\par
+      Không chặn cứng theo thiết bị.\par
+      \vspace{0.08cm}
+      {\small Thiết bị chung có ngoại lệ hợp lệ.}
+    \end{column}
+  \end{columns}
+  \vspace{0.32cm}
+  \callout{Green}{Lõi realtime là R3 + R4; R2 vận hành ở mức xác minh, giới hạn tạm thời hoặc chuyển review.}
+\end{frame}
+
+\begin{frame}{Hai phương án bị loại: chi phí kinh doanh vượt lợi ích}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\linewidth}
+      {\color{Red}\Large\bfseries Trần 100K}\par
+      \vspace{0.12cm}
+      \begin{itemize}
+        \item Giữ được 87.4\% giá trị rủi ro.
+        \item Nhưng ảnh hưởng 21,085 người dùng.
+        \item Chạm 1.691 tỷ VND giao dịch hợp lệ.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\linewidth}
+      {\color{Orange}\Large\bfseries Quy tắc thuần tốc độ}\par
+      \vspace{0.12cm}
+      \begin{itemize}
+        \item Độ chính xác chỉ 24.7\%.
+        \item Chỉ chặn được 7.0\% giá trị rủi ro.
+        \item Nhất quán với phát hiện: mạng lưới khai thác không phụ thuộc tốc độ.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.38cm}
+  \callout{Red}{Trần 100K đánh đổi 1.691 tỷ VND giao dịch hợp lệ của 21,085 người dùng -- chi phí vượt xa lợi ích.}
+\end{frame}
+
+\begin{frame}{Treo thưởng 7--14 ngày: chỉ áp dụng có điều kiện}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.44\linewidth}
+      \smallmetric{Blue}{Chưa đủ dữ liệu}{để xác nhận giả định 80\% dòng tiền rủi ro rời hệ thống trong 3 ngày}
+      \vspace{0.34cm}
+      {\normalsize Chuyển tiền ra nhanh phổ biến ở cả người dùng chưa gắn nhãn -- tín hiệu không đủ đặc hiệu.}
+    \end{column}
+    \begin{column}{0.52\linewidth}
+      {\Large\bfseries Khuyến nghị}\par
+      \vspace{0.14cm}
+      \begin{itemize}
+        \item Không treo thưởng đại trà cho toàn bộ user.
+        \item Trả thưởng có điều kiện cho nhóm vượt ngưỡng rủi ro.
+        \item Kết hợp R3, R4 và xác minh thiết bị trước thời điểm giải ngân.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.40cm}
+  \callout{Green}{Giảm động lực khai thác mà không suy giảm trải nghiệm của đa số người dùng thật.}
+\end{frame}
+
+\begin{frame}{Khuyến nghị điều hành}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\linewidth}
+      {\color{Orange}\Large\bfseries Hành động ngay}\par
+      \vspace{0.12cm}
+      Áp R3 + R4 cho Ref\_CB\_50K; đưa R2 vào lớp xác minh và review.
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      {\color{Blue}\Large\bfseries Điều tra tiếp}\par
+      \vspace{0.12cm}
+      Thẩm định Tier B, 6 điểm hội tụ dòng tiền và 11 cụm referral lớn.
+    \end{column}
+    \begin{column}{0.32\linewidth}
+      {\color{Green}\Large\bfseries Theo dõi}\par
+      \vspace{0.12cm}
+      Đối chiếu độ chính xác với kết quả điều tra thực tế để hiệu chỉnh ngưỡng.
+    \end{column}
+  \end{columns}
+  \vspace{0.62cm}
+  {\fontsize{22}{26}\selectfont\bfseries Lỗ hổng nằm ở cashback referral 50K. Danh sách 1,934 tài khoản đủ căn cứ hành động. Kiểm soát đúng cơ chế -- không thu hẹp campaign.}
+\end{frame}
+
+\begin{frame}{Phụ lục A: mức tập trung tiền theo dấu hiệu và phân tầng kết luận}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\linewidth}
+      \includegraphics[width=\linewidth]{signal_lift_simple.png}
+      \vspace{0.10cm}
+      {\small\bfseries Sáu dấu hiệu đạt chuẩn: nhóm vi phạm nhận ưu đãi gấp 2.3--12.1 lần mặt bằng.}
+    \end{column}
+    \begin{column}{0.48\linewidth}
+      \includegraphics[width=\linewidth]{tier_impact.png}
+      \vspace{0.10cm}
+      {\small\bfseries Ba tầng kết luận: giá trị tập trung ở Tier A (nhiều bằng chứng); nhóm cần kiểm tra tách luồng riêng.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Phụ lục B: tập trung rủi ro theo promotion và đánh đổi giữa các quy tắc}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\linewidth}
+      \includegraphics[width=\linewidth]{promo_focus.png}
+      \vspace{0.10cm}
+      {\small\bfseries Ref\_CB\_50K vượt trội mọi promotion khác cả về giải ngân lẫn tỷ trọng rủi ro (26.5\% của riêng cơ chế này).}
+    \end{column}
+    \begin{column}{0.48\linewidth}
+      \includegraphics[width=\linewidth]{rule_tradeoff.png}
+      \vspace{0.10cm}
+      {\small\bfseries Trần 500K và trần 20 referral nằm trong vùng ưu tiên: chặn nhiều giá trị rủi ro, gần như không chạm giao dịch hợp lệ.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Phụ lục C: phạm vi và giới hạn của kết luận}
+  \begin{itemize}
+    \itemsep0.22cm
+    \item 1.382 tỷ VND là giá trị rủi ro đã giải ngân; thiệt hại xác nhận thuộc kết luận điều tra.
+    \item Độ chính xác và tỷ lệ chặn của quy tắc đo trên nhãn thay thế; cần đối chiếu với kết quả vận hành thực tế.
+    \item R3 hưởng lợi từ việc quy mô referral tham gia tạo nhãn; R4 độc lập hơn về phương pháp.
+    \item Tier B phù hợp để ưu tiên điều tra, độ chắc chắn thấp hơn Tier A.
+    \item Chuyển tiền ra nhanh không đủ đặc hiệu để dùng làm quy tắc chặn cứng.
+  \end{itemize}
+  \vspace{0.36cm}
+  {\small\color{Muted}Các giới hạn trên xác định phạm vi sử dụng kết quả trong điều tra và vận hành.}
+\end{frame}
+
+\end{document}

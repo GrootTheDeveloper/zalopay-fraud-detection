@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phân tích gian lận khuyến mãi — Campaign ZPI_220801_115</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<style>
+:root {
+  --navy:   #071C35;
+  --blue:   #075FE4;
+  --orange: #FF641E;
+  --green:  #15915A;
+  --red:    #C9342E;
+  --ink:    #1A2332;
+  --muted:  #6B7280;
+  --faint:  #9CA3AF;
+  --bg:     #FAFAF9;
+  --card:   #FFFFFF;
+  --line:   #E5E7EB;
+  --line2:  #D1D5DB;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:14px;}
+body{
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+
+.masthead{
+  background:var(--card);
+  border-bottom:1px solid var(--line);
+}
+.masthead-inner{
+  max-width:1240px;margin:0 auto;padding:26px 32px 0;
+}
+.masthead .eyebrow{
+  font-size:11px;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px;
+}
+.masthead h1{
+  font-size:22px;font-weight:650;color:var(--navy);
+  letter-spacing:-.2px;margin-bottom:4px;
+}
+.masthead .lede{
+  font-size:13px;color:var(--muted);max-width:760px;margin-bottom:18px;
+}
+.masthead .lede b{color:var(--ink);font-weight:600;}
+
+.nav{display:flex;gap:28px;}
+.nav button{
+  background:none;border:none;cursor:pointer;
+  font-family:inherit;font-size:13px;font-weight:600;
+  color:var(--muted);padding:10px 2px 12px;
+  border-bottom:2px solid transparent;
+  transition:color .15s,border-color .15s;
+}
+.nav button:hover{color:var(--ink);}
+.nav button.active{color:var(--navy);border-bottom-color:var(--navy);}
+.nav .idx{color:var(--faint);font-weight:500;margin-right:6px;font-size:12px;}
+.nav button.active .idx{color:var(--orange);}
+
+.wrap{max-width:1240px;margin:0 auto;padding:28px 32px 8px;}
+.panel{display:none;}
+.panel.active{display:block;}
+
+.section-head{margin:6px 0 16px;}
+.section-head h2{
+  font-size:15px;font-weight:650;color:var(--navy);letter-spacing:-.1px;
+}
+.section-head p{font-size:12.5px;color:var(--muted);margin-top:2px;max-width:820px;}
+
+.kpis{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  margin-bottom:22px;overflow:hidden;
+}
+.kpi{padding:18px 22px;border-right:1px solid var(--line);}
+.kpi:last-child{border-right:none;}
+.kpi .lbl{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.kpi .val{font-size:27px;font-weight:700;color:var(--navy);line-height:1.05;letter-spacing:-.5px;}
+.kpi .val em{font-style:normal;font-size:14px;font-weight:600;color:var(--muted);margin-left:3px;}
+.kpi .sub{font-size:12px;color:var(--muted);margin-top:6px;}
+.kpi .sub b{color:var(--orange);font-weight:650;}
+
+.row{display:grid;gap:18px;margin-bottom:18px;}
+.c2{grid-template-columns:1fr 1fr;}
+.c32{grid-template-columns:3fr 2fr;}
+.c1{grid-template-columns:1fr;}
+.fig{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:20px 24px 16px;
+}
+.fig-head{margin-bottom:14px;}
+.fig-no{
+  font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--orange);font-weight:700;margin-bottom:3px;
+}
+.fig-head h3{font-size:13.5px;font-weight:650;color:var(--ink);line-height:1.35;}
+.fig-head .note{font-size:12px;color:var(--muted);margin-top:3px;}
+.cv{position:relative;height:250px;}
+.cv.tall{height:300px;}
+.cv.xtall{height:340px;}
+.src{
+  font-size:11px;color:var(--faint);margin-top:12px;
+  padding-top:10px;border-top:1px solid var(--line);
+}
+
+.tblwrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+thead th{
+  text-align:left;padding:8px 12px;font-size:10.5px;font-weight:650;
+  letter-spacing:.8px;text-transform:uppercase;color:var(--muted);
+  border-bottom:1.5px solid var(--line2);white-space:nowrap;
+}
+thead th.r{text-align:right;}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle;}
+tbody tr:last-child td{border-bottom:none;}
+td.r{text-align:right;font-weight:600;}
+td .d{color:var(--muted);font-weight:400;}
+tr.total td{
+  font-weight:700;border-top:1.5px solid var(--line2);
+  background:#FDFAF7;
+}
+tr.dim td{color:var(--muted);}
+.tag{
+  display:inline-block;font-size:11px;font-weight:650;
+  padding:1px 9px;border-radius:3px;border:1px solid;
+  letter-spacing:.2px;white-space:nowrap;
+}
+.tag-blue  {color:var(--blue);  border-color:#B9D2F8;background:#F4F8FE;}
+.tag-orange{color:#C24A12;      border-color:#F6C8B2;background:#FFF7F3;}
+.tag-green {color:var(--green); border-color:#B5DFC9;background:#F3FAF6;}
+.tag-red   {color:var(--red);   border-color:#EBB9B6;background:#FCF4F4;}
+.tag-gray  {color:var(--muted); border-color:var(--line2);background:#F8F9FA;}
+
+.finding{
+  border:1px solid var(--line);border-left:3px solid var(--navy);
+  background:var(--card);border-radius:0 6px 6px 0;
+  padding:13px 18px;font-size:12.5px;margin-bottom:18px;
+}
+.finding .k{
+  font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--navy);font-weight:700;margin-right:10px;
+}
+
+.footnote{
+  max-width:1240px;margin:0 auto;padding:18px 32px 30px;
+  font-size:11px;color:var(--faint);line-height:1.7;
+  border-top:1px solid var(--line);margin-top:14px;
+}
+.footnote b{color:var(--muted);font-weight:600;}
+
+@media(max-width:920px){
+  .kpis{grid-template-columns:1fr 1fr;}
+  .kpi:nth-child(2){border-right:none;}
+  .kpi:nth-child(1),.kpi:nth-child(2){border-bottom:1px solid var(--line);}
+  .c2,.c32{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">myInsight · ZaloPay Data Competition · Vòng 3</div>
+    <h1>Phân tích gian lận khuyến mãi — Campaign ZPI_220801_115</h1>
+    <p class="lede">
+      Giai đoạn 03–05/2022 · 112,979 người dùng · 271,660 giao dịch thành công ·
+      Phát hiện <b>1,934 tài khoản rủi ro cao</b> chiếm dụng <b>1.382 tỷ VND</b> (16.45% ngân sách ưu đãi đã giải ngân).
+    </p>
+    <nav class="nav">
+      <button class="active" onclick="go('overview',this)"><span class="idx">01</span>Tổng quan tác động</button>
+      <button onclick="go('evidence',this)"><span class="idx">02</span>Bằng chứng hành vi</button>
+      <button onclick="go('control',this)"><span class="idx">03</span>Quy tắc kiểm soát</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="p-overview" class="panel active">
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="lbl">Ngân sách đã giải ngân</div>
+      <div class="val">8.401 <em>tỷ VND</em></div>
+      <div class="sub">Giao dịch thành công (transStatus = 1)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Giá trị rủi ro phát hiện</div>
+      <div class="val" style="color:var(--orange)">1.382 <em>tỷ VND</em></div>
+      <div class="sub"><b>16.45%</b> ngân sách đã giải ngân</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Tài khoản rủi ro cao</div>
+      <div class="val">1,934</div>
+      <div class="sub">1.71% tổng người dùng campaign</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Mức tập trung rủi ro</div>
+      <div class="val">89.5<em>%</em></div>
+      <div class="sub">giá trị rủi ro nằm trong một cơ chế Ref_CB_50K</div>
+    </div>
+  </div>
+
+  <div class="finding">
+    <span class="k">Phát hiện chính</span>
+    Rủi ro không phân tán ngẫu nhiên: 89.5% giá trị tập trung vào cơ chế hoàn tiền giới thiệu Ref_CB_50K,
+    và dòng tiền hội tụ về số ít điểm nhận — 6 ví nhận tiền từ ≥10 tài khoản Tier A, 11 cụm referral chứa ≥10 tài khoản Tier A.
+    Đây là đặc trưng của vận hành có tổ chức, không phải hành vi cá nhân rời rạc.
+  </div>
+
+  <div class="row c32">
+    <div class="fig">
+      <div class="fig-head">
+        <div class="fig-no">Hình 1.1</div>
+        <h3>Tỷ trọng rủi ro theo cơ chế khuyến mãi</h3>
+        <div class="note">Giải ngân của nhóm rủi ro cao so với phần còn lại, theo từng cơ chế (triệu VND)</div>
+      </div>
+      <div class="cv"><canvas id="chPromo"></canvas></div>
+      <div class="src">Nguồn: transaction.csv, nhóm theo promotionName · Đơn vị: triệu VND</div>
+    </div>
+    <div class="fig">
+      <div class="fig-head">
+        <div class="fig-no">Hình 1.2</div>
+        <h3>Phân bổ ngân sách theo tuổi tài khoản</h3>
+        <div class="note">Tài khoản 0–7 ngày tuổi nhận 38.4% ngân sách</div>
+      </div>
+      <div class="cv"><canvas id="chCohort"></canvas></div>
+      <div class="src">Nguồn: user_profile.created_date × transaction.reqDate</div>
+    </div>
+  </div>
+
+  <div class="row c1">
+    <div class="fig">
+      <div class="fig-head">
+        <div class="fig-no">Bảng 1.1</div>
+        <h3>Phân tầng kết luận theo mức độ bằng chứng</h3>
+        <div class="note">Tier A + Tier B tạo thành danh sách nộp; nhóm Review đi luồng thẩm định riêng</div>
+      </div>
+      <div class="tblwrap">
+        <table>
+          <thead><tr>
+            <th>Tầng</th><th>Tiêu chí xác nhận</th>
+            <th class="r">Tài khoản</th><th class="r">% người dùng</th>
+            <th class="r">Giá trị rủi ro</th><th class="r">% ngân sách</th>
+            <th class="r">VND / tài khoản</th><th>Hành động đề xuất</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag-blue">Tier A</span></td>
+              <td>≥ 2 dấu hiệu hành vi độc lập</td>
+              <td class="r">1,588</td><td class="r">1.41%</td>
+              <td class="r">1.256 tỷ</td><td class="r">14.95%</td>
+              <td class="r">791,102</td>
+              <td>Xử lý ngay</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-orange">Tier B</span></td>
+              <td>1 dấu hiệu + bằng chứng liên kết mạng</td>
+              <td class="r">346</td><td class="r">0.31%</td>
+              <td class="r">126.4 triệu</td><td class="r">1.50%</td>
+              <td class="r">365,434</td>
+              <td>Điều tra ưu tiên</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-gray">Review</span></td>
+              <td>1 dấu hiệu đơn lẻ, chưa đủ căn cứ</td>
+              <td class="r">2,139</td><td class="r">1.89%</td>
+              <td class="r">501.4 triệu</td><td class="r">5.97%</td>
+              <td class="r">234,392</td>
+              <td>Thẩm định riêng</td>
+            </tr>
+            <tr class="total">
+              <td colspan="2">Tổng Tier A + B — danh sách nộp</td>
+              <td class="r">1,934</td><td class="r">1.71%</td>
+              <td class="r" style="color:var(--orange)">1.382 tỷ</td>
+              <td class="r" style="color:var(--orange)">16.45%</td>
+              <td class="r">714,902</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="src">Nguồn: decisioning_summary.json · Nhóm Review không tính vào con số 1.382 tỷ</div>
+    </div>
+  </div>
+
+  <div class="row c2">
+    <div class="fig">
+      <div class="fig-head">
+        <div class="fig-no">Hình 1.3</div>
+        <h3>Giá trị rủi ro theo tầng kết luận</h3>
+        <div class="note">Tier A chiếm 90.9% giá trị của danh sách nộp</div>
+      </div>
+      <div class="cv"><canvas id="chTier"></canvas></div>
+      <div class="src">Nguồn: decisioning_summary.json · Đơn vị: triệu VND</div>
+    </div>
+    <div class="fig">
+      <div class="fig-head">
+        <div class="fig-no">Hình 1.4</div>
+        <h3>Khoảng mù dữ liệu thiết bị và mức bù đắp</h3>
+        <div class="note">46% giao dịch thiếu deviceID — bù một phần bằng đối chiếu bảng chuyển tiền</div>
+      </div>
+      <div class="cv"><canvas id="chDevice"></canvas></div>
+      <div class="src">Nguồn: transaction.deviceID (thiếu 46%) × transfer.deviceID (thiếu 5%)</div>
+    </div>
+  </div>
+
+</section>
+
+<section id="p-evidence" class="panel">
+
+  <div class="section-head">
+    <h2>Sáu dấu hiệu hành vi đạt chuẩn kết luận</h2>
+    <p>Mỗi dấu hiệu phải vượt cả ba tiêu chí: đủ quy mô (≥100 tài khoản), độc lập chéo với các dấu hiệu khác,
+       và trọng yếu về tài chính. Mức tập trung đo bằng tỷ lệ ưu đãi bình quân của nhóm vi phạm so với mặt bằng campaign.</p>
+  </div>
+
+  <div class="row c2">
+    <div class="fig">
+      <div class="fig-head">
+        <div class="fig-no">Hình 2.1</div>
+        <h3>Mức tập trung tiền theo dấu hiệu</h3>
+        <div class="note">Nhóm vi phạm nhận ưu đãi gấp bao nhiêu lần người dùng bình thường</div>
+      </div>
+      <div class="cv tall"><canvas id="chLift"></canvas></div>
+      <div class="src">Nguồn: validation_summary.json · Mốc 1.0x = mặt bằng toàn campaign</div>
+    </div>
+    <div class="fig">
+      <div class="fig-head">
+        <div class="fig-no">Hình 2.2</div>
+        <h3>Ưu đãi bình quân theo số dấu hiệu hội tụ</h3>
+        <div class="note">Bước nhảy 2.9x tại ngưỡng 2 dấu hiệu — cơ sở chọn ngưỡng Tier A</div>
+      </div>
+      <div class="cv tall"><canvas id="chDensity"></canvas></div>
+      <div class="src">Nguồn: validation_summary.json · Đơn vị: nghìn VND / tài khoản</div>
+    </div>
+  </div>
+
+  <div class="row c1">
+    <div class="fig">
+      <div class="fig-head">
+        <div class="fig-no">Hình 2.3</div>
+        <h3>Phân bổ tài khoản và giá trị ưu đãi theo số dấu hiệu</h3>
+        <div class="note">Nhóm ≥2 dấu hiệu chỉ có 1,588 tài khoản (1.4%) nhưng nắm 1.256 tỷ VND</div>
+      </div>
+      <div class="cv"><canvas id="chDist"></canvas></div>
+      <div class="src">Nguồn: validation_summary.json · Trục trái: tài khoản (thang log) · Trục phải: triệu VND</div>
+    </div>
+  </div>
+
+  <div class="row c1">
+    <div class="fig">
+      <div class="fig-head">
+        <div class="fig-no">Bảng 2.1</div>
+        <h3>Kết quả kiểm định từng dấu hiệu và ngưỡng áp dụng</h3>
+      </div>
+      <div class="tblwrap">
+        <table>
+          <thead><tr>
+            <th>Dấu hiệu</th><th>Ngưỡng áp dụng</th>
+            <th class="r">Tài khoản</th><th class="r">% ngân sách</th>
+            <th class="r">Mức tập trung</th><th>Kết luận</th>
+          </tr></thead>
+          <tbody>
+            <tr><td><b>Khối lượng nhóm top 1%</b></td><td>≥17 giao dịch hoặc ≥700K VND / campaign</td>
+                <td class="r">1,511</td><td class="r">14.11%</td><td class="r">12.12x</td>
+                <td><span class="tag tag-green">Căn cứ kết luận</span></td></tr>
+            <tr><td><b>Giới thiệu nhiều người</b></td><td>≥20 referral</td>
+                <td class="r">2,039</td><td class="r">17.25%</td><td class="r">11.34x</td>
+                <td><span class="tag tag-green">Căn cứ kết luận</span></td></tr>
+            <tr><td><b>Hoạt động theo lô</b></td><td>≥3 khoảng cách trùng mốc 15/30/45 phút</td>
+                <td class="r">548</td><td class="r"><span class="d">—</span></td><td class="r">11.18x</td>
+                <td><span class="tag tag-green">Căn cứ kết luận</span></td></tr>
+            <tr><td><b>Referral dồn dập</b></td><td>≥5 referral, khoảng cách ≤60 giây</td>
+                <td class="r">1,084</td><td class="r"><span class="d">—</span></td><td class="r">6.27x</td>
+                <td><span class="tag tag-green">Căn cứ kết luận</span></td></tr>
+            <tr><td><b>Dồn giao dịch 15 phút</b></td><td>≥10 giao dịch trong cửa sổ 15 phút</td>
+                <td class="r">453</td><td class="r"><span class="d">—</span></td><td class="r">6.17x</td>
+                <td><span class="tag tag-green">Căn cứ kết luận</span></td></tr>
+            <tr><td><b>Dùng chung thiết bị</b></td><td>≥3 tài khoản trên cùng thiết bị</td>
+                <td class="r">897</td><td class="r">1.77%</td><td class="r">2.25x</td>
+                <td><span class="tag tag-green">Căn cứ (bổ trợ)</span></td></tr>
+            <tr class="dim"><td>Thất bại trước thành công</td><td>≥3 lần thất bại trước giao dịch thành công</td>
+                <td class="r">819</td><td class="r">—</td><td class="r">—</td>
+                <td><span class="tag tag-gray">Tín hiệu bổ trợ</span></td></tr>
+            <tr class="dim"><td>Chuyển tiền ra nhanh</td><td>Chuyển ra trong 1 giờ sau nhận ưu đãi</td>
+                <td class="r">19,609</td><td class="r">—</td><td class="r">—</td>
+                <td><span class="tag tag-gray">Tín hiệu bổ trợ</span></td></tr>
+            <tr class="dim"><td>Liên kết thẻ nhiều lần</td><td>—</td>
+                <td class="r">—</td><td class="r">—</td><td class="r">—</td>
+                <td><span class="tag tag-red">Loại bỏ</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="src">Nguồn: fraud_deep_dive_summary.json, validation_summary.json · Dấu hiệu bổ trợ không dùng đơn lẻ để kết luận</div>
+    </div>
+  </div>
+
+</section>
+
+<section id="p-control" class="panel">
+
+  <div class="section-head">
+    <h2>Đánh giá quy tắc chặn thời gian thực</h2>
+    <p>Sáu cấu hình quy tắc được đánh giá trên ba chỉ số: độ chính xác (precision), tỷ lệ giá trị rủi ro chặn được (recall theo tiền),
+       và ảnh hưởng lên giao dịch hợp lệ (collateral). Đánh giá dựa trên nhãn thay thế — hiệu lực cuối cùng cần xác nhận qua vận hành thực tế.</p>
+  </div>
+
+  <div class="finding">
+    <span class="k">Khuyến nghị</span>
+    Triển khai R3 (trần 20 referral) + R4 (trần tích lũy 500K VND) làm lõi kiểm soát:
+    phối hợp giữ lại 631.8 triệu VND với ảnh hưởng hợp lệ chỉ 2.48 triệu VND.
+    R2 (thiết bị) vận hành ở mức xác minh bổ sung, không chặn cứng do ngoại lệ thiết bị gia đình.
+  </div>
+
+  <div class="row c2">
+    <div class="fig">
+      <div class="fig-head">
+        <div class="fig-no">Hình 3.1</div>
+        <h3>Độ chính xác so với ảnh hưởng giao dịch hợp lệ</h3>
+        <div class="note">Kích thước điểm tỷ lệ với % giá trị rủi ro chặn được · Vùng ưu tiên: góc trên bên trái</div>
+      </div>
+      <div class="cv xtall"><canvas id="chScatter"></canvas></div>
+      <div class="src">Nguồn: decisioning_summary.json · Trục hoành: triệu VND ảnh hưởng hợp lệ (thang log)</div>
+    </div>
+    <div class="fig">
+      <div class="fig-head">
+        <div class="fig-no">Hình 3.2</div>
+        <h3>Giá trị rủi ro giữ lại và ảnh hưởng hợp lệ theo quy tắc</h3>
+        <div class="note">R4 mức 100K/200K giữ nhiều nhưng gây tổn hại hợp lệ vượt xa giá trị giữ được</div>
+      </div>
+      <div class="cv xtall"><canvas id="chRuleBar"></canvas></div>
+      <div class="src">Nguồn: decisioning_summary.json · Đơn vị: triệu VND</div>
+    </div>
+  </div>
+
+  <div class="row c1">
+    <div class="fig">
+      <div class="fig-head">
+        <div class="fig-no">Bảng 3.1</div>
+        <h3>Chi tiết hiệu quả từng cấu hình quy tắc</h3>
+      </div>
+      <div class="tblwrap">
+        <table>
+          <thead><tr>
+            <th>Quy tắc</th>
+            <th class="r">Tài khoản ảnh hưởng</th>
+            <th class="r">Độ chính xác</th>
+            <th class="r">% giá trị chặn</th>
+            <th class="r">Giữ lại (tr. VND)</th>
+            <th class="r">Ảnh hưởng hợp lệ</th>
+            <th>Đánh giá</th>
+          </tr></thead>
+          <tbody id="ruleBody"></tbody>
+        </table>
+      </div>
+      <div class="src">Nguồn: decisioning_summary.json · Giá trị các quy tắc không cộng dồn do tập tài khoản giao thoa — R3 + R4(500K) hợp lực giữ lại 631.8 triệu VND</div>
+    </div>
+  </div>
+
+  <div class="row c2">
+    <div class="fig">
+      <div class="fig-head">
+        <div class="fig-no">Hình 3.3</div>
+        <h3>Độ nhạy ngưỡng trần referral (R3)</h3>
+        <div class="note">Ngưỡng 20 là mốc đầu tiên không ảnh hưởng giao dịch hợp lệ (chính xác 77.4%)</div>
+      </div>
+      <div class="cv"><canvas id="chRefCap"></canvas></div>
+      <div class="src">Mô phỏng trên dữ liệu campaign · Cột: độ chính xác · Đường: ảnh hưởng hợp lệ</div>
+    </div>
+    <div class="fig">
+      <div class="fig-head">
+        <div class="fig-no">Hình 3.4</div>
+        <h3>Độ nhạy ngưỡng trần tích lũy (R4)</h3>
+        <div class="note">Mức 500K cân bằng: chính xác 89.5%, ảnh hưởng hợp lệ 2.5 triệu VND</div>
+      </div>
+      <div class="cv"><canvas id="chCap"></canvas></div>
+      <div class="src">Mô phỏng trên dữ liệu campaign · Cột: độ chính xác · Đường: ảnh hưởng hợp lệ</div>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<footer class="footnote">
+  <b>Ghi chú phương pháp.</b>
+  Quy ước số: dấu chấm là phần thập phân, dấu phẩy là hàng nghìn — 1.382 tỷ đọc là 1 tỷ 382 triệu VND.
+  Ngân sách 8.401 tỷ VND tính trên tổng discountAmount của giao dịch thành công (transStatus = 1);
+  tổng toàn bộ giao dịch kể cả thất bại là 9.345 tỷ VND theo dữ liệu gốc.
+  Chỉ số quy tắc đánh giá trên nhãn thay thế (danh sách Tier A/B), không phải nhãn gian lận được xác nhận độc lập.
+  <br>myInsight · Dữ liệu campaign ZPI_220801_115, 02/03/2022 – 31/05/2022 · Nguồn tổng hợp: eda_summary, fraud_deep_dive_summary, validation_summary, decisioning_summary.
+</footer>
+
+<script>
+const P = {
+  navy:'#071C35', blue:'#075FE4', orange:'#FF641E',
+  green:'#15915A', red:'#C9342E', muted:'#6B7280',
+  faint:'#D1D5DB', grid:'#EEF0F2'
+};
+Chart.defaults.font.family = '"Segoe UI",-apple-system,Roboto,sans-serif';
+Chart.defaults.font.size = 11.5;
+Chart.defaults.color = P.muted;
+
+const BASE = {
+  responsive:true, maintainAspectRatio:false,
+  plugins:{
+    legend:{labels:{boxWidth:10,boxHeight:10,padding:14,font:{size:11}}},
+    tooltip:{
+      backgroundColor:P.navy, titleFont:{size:11.5}, bodyFont:{size:11.5},
+      padding:10, cornerRadius:4, displayColors:false
+    }
+  }
+};
+const GRID  = {color:P.grid, drawTicks:false};
+const NOGRID= {display:false};
+
+const PROMO = {
+  labels:['Ref_CB_50K','Voucher điện','Voucher nước','Voucher internet','Khác'],
+  total:[4669,970,950,940,871.7],
+  risky:[1236,30,28,25,62.7]
+};
+const COHORT = {
+  labels:['0–7 ngày','8–30 ngày','31–90 ngày','91–365 ngày','Trên 1 năm'],
+  share:[38.44,4.45,13.49,7.51,36.10]
+};
+const TIER = {
+  labels:['Tier A','Tier B','Review'],
+  money:[1255.3,126.4,501.4],
+  users:[1588,346,2139]
+};
+const LIFT = {
+  labels:['Khối lượng nhóm top 1%','Giới thiệu nhiều người','Hoạt động theo lô','Referral dồn dập','Dồn giao dịch 15 phút','Dùng chung thiết bị'],
+  v:[12.12,11.34,11.18,6.27,6.17,2.25]
+};
+const SIG = {
+  labels:['0 dấu hiệu','1 dấu hiệu','2 dấu hiệu','3 dấu hiệu','4 dấu hiệu'],
+  users:[108906,2485,857,591,140],
+  money:[6518.0,627.8,621.5,503.0,130.8],
+  perUser:[59.8,252.6,725.2,851.2,934.1]
+};
+const RULES = [
+  {name:'R1 · Tốc độ (>5 GD / 15 phút)', users:2174, prec:24.7, rec:7.0,  keep:96.2,   col:65.4,   tag:'weak',   label:'Yếu — không dùng đơn lẻ'},
+  {name:'R2 · Thiết bị (tài khoản thứ 3+)', users:387, prec:20.9, rec:3.0, keep:41.7,  col:2.3,    tag:'soft',   label:'Xác minh bổ sung'},
+  {name:'R3 · Trần 20 referral', users:1694, prec:77.4, rec:41.3, keep:570.0, col:0.0, tag:'core',  label:'Lõi kiểm soát'},
+  {name:'R4 · Trần tích lũy 100K', users:21085, prec:8.9, rec:87.4, keep:1208.0, col:1691.2, tag:'reject', label:'Bị loại'},
+  {name:'R4 · Trần tích lũy 200K', users:7906, prec:22.8, rec:74.6, keep:1030.5, col:431.8, tag:'reject', label:'Bị loại'},
+  {name:'R4 · Trần tích lũy 500K', users:1689, prec:89.5, rec:38.7, keep:535.2, col:2.5, tag:'core', label:'Lõi kiểm soát'}
+];
+const REFCAP = {labels:['Trần 10','Trần 15','Trần 20','Trần 25','Trần 30'],
+  prec:[45.6,60.0,77.4,86.3,91.7], col:[140.9,35.3,0,0,0]};
+const CAP = {labels:['300K','400K','450K','500K','550K','600K'],
+  prec:[50.4,70.4,84.1,89.5,92.6,97.0], col:[93.5,19.8,5.8,2.5,0.9,0.2]};
+
+new Chart(document.getElementById('chPromo'),{type:'bar',
+  data:{labels:PROMO.labels,datasets:[
+    {label:'Nhóm rủi ro cao', data:PROMO.risky,
+     backgroundColor:P.orange, barPercentage:.62, stack:'s'},
+    {label:'Giải ngân còn lại', data:PROMO.total.map((t,i)=>t-PROMO.risky[i]),
+     backgroundColor:'#CBD5E0', barPercentage:.62, stack:'s'}
+  ]},
+  options:{...BASE, indexAxis:'y',
+    plugins:{...BASE.plugins, tooltip:{...BASE.plugins.tooltip, callbacks:{
+      label:c=>`${c.dataset.label}: ${c.parsed.x.toLocaleString('vi-VN')} triệu VND`}}},
+    scales:{x:{stacked:true,grid:GRID,ticks:{callback:v=>v.toLocaleString()}},
+            y:{stacked:true,grid:NOGRID}}}
+});
+
+new Chart(document.getElementById('chCohort'),{type:'bar',
+  data:{labels:COHORT.labels,datasets:[{
+    data:COHORT.share,
+    backgroundColor:COHORT.share.map((v,i)=>i===0?P.orange:'#9DB8D9'),
+    barPercentage:.62}]},
+  options:{...BASE, indexAxis:'y',
+    plugins:{...BASE.plugins, legend:{display:false},
+      tooltip:{...BASE.plugins.tooltip, callbacks:{label:c=>`${c.parsed.x.toFixed(1)}% ngân sách`}}},
+    scales:{x:{grid:GRID,max:45,ticks:{callback:v=>v+'%'}},y:{grid:NOGRID}}}
+});
+
+new Chart(document.getElementById('chTier'),{type:'bar',
+  data:{labels:TIER.labels.map((l,i)=>`${l}  ·  ${TIER.users[i].toLocaleString()} tài khoản`),
+    datasets:[{data:TIER.money,
+      backgroundColor:[P.navy,'#5B7FA6','#C3CDD8'], barPercentage:.55}]},
+  options:{...BASE, indexAxis:'y',
+    plugins:{...BASE.plugins, legend:{display:false},
+      tooltip:{...BASE.plugins.tooltip, callbacks:{label:c=>`${c.parsed.x.toLocaleString('vi-VN')} triệu VND`}}},
+    scales:{x:{grid:GRID,ticks:{callback:v=>v.toLocaleString()}},y:{grid:NOGRID}}}
+});
+
+new Chart(document.getElementById('chDevice'),{type:'bar',
+  data:{labels:['GD thiếu deviceID','Transfer thiếu deviceID','Bù được qua transfer','Vẫn thiếu'],
+    datasets:[{data:[46.0,5.0,18.3,36.7],
+      backgroundColor:['#B96A5E','#D9A79F','#6FA98C','#C3CDD8'], barPercentage:.55}]},
+  options:{...BASE,
+    plugins:{...BASE.plugins, legend:{display:false},
+      tooltip:{...BASE.plugins.tooltip, callbacks:{label:c=>
+        ['46% giao dịch thiếu deviceID','5% giao dịch chuyển tiền thiếu deviceID',
+         '20,722 tài khoản (18.3%) bù được thiết bị','41,439 tài khoản (36.7%) vẫn thiếu'][c.dataIndex]}}},
+    scales:{y:{grid:GRID,max:52,ticks:{callback:v=>v+'%'}},x:{grid:NOGRID,ticks:{font:{size:10.5}}}}}
+});
+
+new Chart(document.getElementById('chLift'),{type:'bar',
+  data:{labels:LIFT.labels,datasets:[{data:LIFT.v,
+    backgroundColor:LIFT.v.map(v=>v>=10?P.navy:v>=5?'#5B7FA6':'#C3CDD8'),
+    barPercentage:.6}]},
+  options:{...BASE, indexAxis:'y',
+    plugins:{...BASE.plugins, legend:{display:false},
+      tooltip:{...BASE.plugins.tooltip, callbacks:{label:c=>`Gấp ${c.parsed.x} lần mặt bằng campaign`}}},
+    scales:{x:{grid:GRID,ticks:{callback:v=>v+'x'}},y:{grid:NOGRID}}}
+});
+
+new Chart(document.getElementById('chDensity'),{type:'bar',
+  data:{labels:SIG.labels,datasets:[{data:SIG.perUser,
+    backgroundColor:SIG.perUser.map((v,i)=>i>=2?P.orange:'#C3CDD8'),
+    barPercentage:.55}]},
+  options:{...BASE,
+    plugins:{...BASE.plugins, legend:{display:false},
+      tooltip:{...BASE.plugins.tooltip, callbacks:{label:c=>`${c.parsed.y.toLocaleString('vi-VN')} nghìn VND / tài khoản`}}},
+    scales:{y:{grid:GRID,ticks:{callback:v=>v.toLocaleString()}},x:{grid:NOGRID}}}
+});
+
+new Chart(document.getElementById('chDist'),{type:'bar',
+  data:{labels:SIG.labels,datasets:[
+    {label:'Tài khoản (thang log)', data:SIG.users, yAxisID:'yu',
+     backgroundColor:'#9DB8D9', barPercentage:.42, categoryPercentage:.72},
+    {label:'Tổng ưu đãi (triệu VND)', data:SIG.money, yAxisID:'ym',
+     backgroundColor:P.orange, barPercentage:.42, categoryPercentage:.72}
+  ]},
+  options:{...BASE,
+    plugins:{...BASE.plugins, tooltip:{...BASE.plugins.tooltip, callbacks:{
+      label:c=>c.datasetIndex===0
+        ? `${c.parsed.y.toLocaleString()} tài khoản`
+        : `${c.parsed.y.toLocaleString('vi-VN')} triệu VND`}}},
+    scales:{
+      yu:{type:'logarithmic',position:'left',grid:GRID,
+          ticks:{callback:v=>[100,1000,10000,100000].includes(v)?v.toLocaleString():null}},
+      ym:{position:'right',grid:{display:false},beginAtZero:true,
+          ticks:{callback:v=>v.toLocaleString()}},
+      x:{grid:NOGRID}}}
+});
+
+const tagColor={core:P.green,soft:P.blue,weak:P.muted,reject:P.red};
+new Chart(document.getElementById('chScatter'),{type:'bubble',
+  data:{datasets:RULES.map(r=>({
+    label:r.name,
+    data:[{x:Math.max(r.col,0.6),y:r.prec,r:Math.max(5,Math.sqrt(r.rec)*3.4)}],
+    backgroundColor:tagColor[r.tag]+'55',
+    borderColor:tagColor[r.tag], borderWidth:1.5
+  }))},
+  options:{...BASE,
+    plugins:{...BASE.plugins,
+      legend:{position:'bottom',labels:{boxWidth:9,boxHeight:9,padding:10,font:{size:10.5}}},
+      tooltip:{...BASE.plugins.tooltip, callbacks:{
+        title:c=>c[0].dataset.label,
+        label:c=>[`Độ chính xác ${c.parsed.y.toFixed(1)}%`,
+                  `Ảnh hưởng hợp lệ ${RULES[c.datasetIndex].col.toFixed(1)} triệu VND`,
+                  `Giá trị rủi ro chặn ${RULES[c.datasetIndex].rec.toFixed(1)}%`]}}},
+    scales:{
+      x:{type:'logarithmic',grid:GRID,min:0.5,max:3000,
+         title:{display:true,text:'Ảnh hưởng giao dịch hợp lệ — triệu VND (thang log)',font:{size:11}},
+         ticks:{callback:v=>[1,10,100,1000].includes(v)?v.toLocaleString():null}},
+      y:{min:0,max:100,grid:GRID,
+         title:{display:true,text:'Độ chính xác (%)',font:{size:11}},
+         ticks:{callback:v=>v+'%'}}}}
+});
+
+new Chart(document.getElementById('chRuleBar'),{type:'bar',
+  data:{labels:['R1','R2','R3','R4·100K','R4·200K','R4·500K'],datasets:[
+    {label:'Giá trị rủi ro giữ lại', data:RULES.map(r=>r.keep),
+     backgroundColor:RULES.map(r=>tagColor[r.tag]+'99'),
+     borderColor:RULES.map(r=>tagColor[r.tag]), borderWidth:1,
+     barPercentage:.42, categoryPercentage:.72},
+    {label:'Ảnh hưởng hợp lệ', data:RULES.map(r=>r.col),
+     backgroundColor:'#E5B8B5',
+     barPercentage:.42, categoryPercentage:.72}
+  ]},
+  options:{...BASE,
+    plugins:{...BASE.plugins, tooltip:{...BASE.plugins.tooltip, callbacks:{
+      title:c=>RULES[c[0].dataIndex].name,
+      label:c=>`${c.dataset.label}: ${c.parsed.y.toLocaleString('vi-VN')} triệu VND`}}},
+    scales:{y:{grid:GRID,ticks:{callback:v=>v.toLocaleString()}},x:{grid:NOGRID}}}
+});
+
+function sweep(id, d, highlightIdx){
+  new Chart(document.getElementById(id),{
+    data:{labels:d.labels,datasets:[
+      {type:'bar',label:'Độ chính xác',data:d.prec,yAxisID:'yp',
+       backgroundColor:d.labels.map((_,i)=>i===highlightIdx?P.navy:'#C3CDD8'),
+       barPercentage:.5},
+      {type:'line',label:'Ảnh hưởng hợp lệ (triệu VND)',data:d.col,yAxisID:'yc',
+       borderColor:P.red,backgroundColor:P.red,borderWidth:1.8,
+       pointRadius:3,pointHoverRadius:5,tension:0}
+    ]},
+    options:{...BASE,
+      plugins:{...BASE.plugins, tooltip:{...BASE.plugins.tooltip, callbacks:{
+        label:c=>c.dataset.type==='line'
+          ?`Ảnh hưởng hợp lệ: ${c.parsed.y.toLocaleString('vi-VN')} triệu VND`
+          :`Độ chính xác: ${c.parsed.y.toFixed(1)}%`}}},
+      scales:{
+        yp:{position:'left',min:0,max:100,grid:GRID,ticks:{callback:v=>v+'%'}},
+        yc:{position:'right',beginAtZero:true,grid:{display:false},
+            ticks:{callback:v=>v.toLocaleString()}},
+        x:{grid:NOGRID}}}
+  });
+}
+sweep('chRefCap',REFCAP,2);
+sweep('chCap',CAP,3);
+
+const tagCls={core:'tag-green',soft:'tag-blue',weak:'tag-gray',reject:'tag-red'};
+document.getElementById('ruleBody').innerHTML = RULES.map(r=>`
+  <tr${r.tag==='reject'?' class="dim"':''}>
+    <td><b>${r.name}</b></td>
+    <td class="r">${r.users.toLocaleString()}</td>
+    <td class="r">${r.prec.toFixed(1)}%</td>
+    <td class="r">${r.rec.toFixed(1)}%</td>
+    <td class="r">${r.keep.toLocaleString('vi-VN')}</td>
+    <td class="r" style="color:${r.col>50?P.red:P.green}">${r.col.toLocaleString('vi-VN')}</td>
+    <td><span class="tag ${tagCls[r.tag]}">${r.label}</span></td>
+  </tr>`).join('');
+
+function go(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('p-'+id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0});
+}
+</script>
+</body>
+</html>
